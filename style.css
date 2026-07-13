@@ -1,0 +1,176 @@
+/* Reset and Base Styles */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Georgia', serif;
+    background-color: #f7ede2;
+    color: #4a3b32;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- ANIMATED PETAL BACKGROUND --- */
+.petal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0; /* Keeps it behind everything */
+    pointer-events: none; /* Prevents background elements from blocking clicks */
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    background-color: #f3c6cf; /* Light pink rose petal color */
+    border-radius: 150% 0 150% 150%;
+    opacity: 0.7;
+    width: 15px;
+    height: 15px;
+    top: -10%;
+    animation: fall linear infinite;
+}
+
+/* Creating variation in falling speeds and starting positions */
+.petal:nth-child(1) { left: 10%; width: 18px; height: 18px; animation-duration: 12s; animation-delay: 0s; }
+.petal:nth-child(2) { left: 25%; width: 12px; height: 12px; animation-duration: 15s; animation-delay: 2s; }
+.petal:nth-child(3) { left: 40%; width: 15px; height: 15px; animation-duration: 10s; animation-delay: 4s; }
+.petal:nth-child(4) { left: 55%; width: 20px; height: 20px; animation-duration: 18s; animation-delay: 1s; }
+.petal:nth-child(5) { left: 70%; width: 14px; height: 14px; animation-duration: 13s; animation-delay: 5s; }
+.petal:nth-child(6) { left: 85%; width: 16px; height: 16px; animation-duration: 11s; animation-delay: 3s; }
+.petal:nth-child(7) { left: 95%; width: 12px; height: 12px; animation-duration: 16s; animation-delay: 7s; }
+.petal:nth-child(8) { left: 15%; width: 15px; height: 15px; animation-duration: 14s; animation-delay: 6s; }
+.petal:nth-child(9) { left: 50%; width: 18px; height: 18px; animation-duration: 12s; animation-delay: 8s; }
+.petal:nth-child(10) { left: 80%; width: 13px; height: 13px; animation-duration: 15s; animation-delay: 9s; }
+
+/* The Keyframe Animation to make them drift down and swing side-to-side */
+@keyframes fall {
+    0% {
+        top: -10%;
+        transform: translateX(0) rotate(0deg);
+    }
+    100% {
+        top: 110%;
+        transform: translateX(100px) rotate(360deg);
+    }
+}
+
+/* --- ENVELOPE STYLES --- */
+.envelope-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    z-index: 2; /* Sits on top of drifting background */
+    position: relative;
+    transition: all 1.2s ease;
+}
+.envelope {
+    position: relative;
+    width: 360px;
+    height: 240px;
+    background-color: #dfd3c3;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+.flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 180px solid transparent;
+    border-right: 180px solid transparent;
+    border-top: 130px solid #cfc0ad;
+    transform-origin: top;
+    z-index: 4;
+    transition: transform 0.6s ease;
+}
+.pocket {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 180px solid #dfd3c3;
+    border-right: 180px solid #dfd3c3;
+    border-bottom: 140px solid #c5b6a0;
+    z-index: 3;
+}
+.wax-seal {
+    position: absolute;
+    top: 110px; left: 155px;
+    width: 50px; height: 50px;
+    background: radial-gradient(#8b263e, #661c2e);
+    border-radius: 50%;
+    z-index: 5;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f5ece1;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.invitation-card {
+    position: absolute;
+    top: 10px; left: 15px;
+    width: 330px; height: 220px;
+    background: linear-gradient(135deg, #fffcf9, #fbf5ee);
+    padding: 20px;
+    text-align: center;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.couple-names { font-size: 26px; margin: 10px 0; font-style: italic; color: #8b263e; }
+.card-date { letter-spacing: 3px; font-size: 14px; }
+.scroll-prompt { font-size: 12px; margin-top: 15px; opacity: 0; transition: opacity 0.5s; }
+
+/* ANIMATION STATES FOR ENVELOPE */
+.envelope-wrapper.open {
+    margin-bottom: 100px; /* Moves envelope slightly up to reveal content below */
+}
+.envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+.envelope-wrapper.open .wax-seal { transform: scale(0); opacity: 0; pointer-events: none; }
+.envelope-wrapper.open .invitation-card { transform: translateY(-160px) scale(1.05); z-index: 6; }
+.envelope-wrapper.open .scroll-prompt { opacity: 0.7; }
+
+/* --- SCROLLING SITE STYLES --- */
+.main-content {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2; /* Card structures float on top of falling petals */
+}
+.hidden { display: none; }
+
+.section {
+    background: rgba(255, 255, 255, 0.92); /* Slightly transparent white cards so you can see movement behind them */
+    border-radius: 12px;
+    padding: 35px 20px;
+    margin-bottom: 40px;
+    text-align: center;
+    backdrop-filter: blur(5px); /* Softly blurs the petals as they pass behind the cards */
+    box-shadow: 0 10px 30px rgba(74, 59, 50, 0.05);
+    overflow: hidden;
+}
+
+.swan-background {
+    width: 100%;
+    max-height: 250px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+.wedding-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.arabic-text { font-size: 24px; margin-bottom: 15px; color: #8b263e; font-family: serif; }
+.quote { font-style: italic; color: #666; margin-top: 10px; }
+.timer { display: flex; justify-content: space-around; margin-top: 25px; }
+.time-block span { display: block; font-size: 32px; font-weight: bold; color: #8b263e; }
+.time-block label { font-size: 12px; color: #888; text-transform: uppercase; }
+.map-container { margin-top: 20px; border-radius: 8px; overflow: hidden; }

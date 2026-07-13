@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omar & Khloud - Wedding Invitation</title>
+    <!-- CSS for Envelope & Animated Background -->
+    <link rel="stylesheet" href="style.css">
+    <!-- AOS Animation Library CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+    <!-- ANIMATED BACKGROUND: Falling Petals -->
+    <div class="petal-container">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <!-- 1. ENVELOPE CONTAINER -->
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope">
+            <div class="flap"></div>
+            <div class="wax-seal" id="waxSeal"><span>O&K</span></div>
+            <div class="pocket"></div>
+            
+            <div class="invitation-card" id="inviteCard">
+                <div class="card-header">Wedding Day</div>
+                <div class="card-date">27.09.26</div>
+                <h1 class="couple-names">Omar & Khloud</h1>
+                <p class="scroll-prompt">👇 Tap Seal & Scroll Down</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MAIN SCROLLABLE CONTENT -->
+    <main class="main-content hidden" id="mainContent">
+        
+        <!-- Elegant Intro Section with Swan/Floral Image -->
+        <section class="section intro-section" data-aos="fade-up" data-aos-duration="1200">
+            <div class="swan-background" data-aos="zoom-in" data-aos-delay="300" data-aos-duration="1500">
+                <!-- Replace with your own image url later -->
+                <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600" alt="Swans/Floral Background" class="wedding-img">
+            </div>
+            
+            <p class="arabic-text" data-aos="fade-down" data-aos-delay="400">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <h3 data-aos="fade-up" data-aos-delay="500">Two Souls, One Destiny</h3>
+            <p class="quote" data-aos="fade-up" data-aos-delay="600">A lifetime written by Allah.</p>
+        </section>
+
+        <!-- Live Countdown Section -->
+        <section class="section countdown-section" data-aos="slide-right" data-aos-duration="1000">
+            <h2>The Celebration Begins In</h2>
+            <div class="timer">
+                <div class="time-block"><span id="days">00</span><label>Days</label></div>
+                <div class="time-block"><span id="hours">00</span><label>Hours</label></div>
+                <div class="time-block"><span id="minutes">00</span><label>Minutes</label></div>
+                <div class="time-block"><span id="seconds">00</span><label>Seconds</label></div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section class="section location-section" data-aos="fade-up" data-aos-zoom-in="1000">
+            <h2>Location</h2>
+            <p class="venue-name">Islamic Center of Melville</p>
+            <p class="address">118 Old East Neck Road, Melville, NY 11747</p>
+            
+            <div class="map-container" data-aos="flip-up" data-aos-delay="200">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3021.6575971439976!2d-73.4022!3d40.7695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ2JzEwLjIiTiA3M8KwMjQnMDcuOSJX!5e0!3m2!1sen!2sus!4v1600000000000!5m2!1sen!2sus" 
+                    width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <!-- AOS Library Script Links -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
